@@ -1,0 +1,36 @@
+{
+  "name": "SUARA PGRI AYAH",
+  "short_name": "SUARA PGRI",
+  "description": "Media Aspirasi dan Inspirasi Guru & Tendik PGRI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F6F4",
+  "theme_color": "#1B5E20",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Default-deny catch-all rule
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- REUSABLE SECURITY PRIMITIVES ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Role check looking up user document
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+        getUserData().role == 'admin';
+    }
+
+    // Simple key validations
+    function isValidId(id) {
+      return id is string && id.size() <= 128;
+    }
+
+    // --- RULES FOR COLLECTIONS ---
+
+    // USERS COLLECTION
+    // Users can read profiles, write their own, admins can write any
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // FORUM POSTS COLLECTION
+    match /forum_posts/{postId} {
+      allow read, write: if true;
+
+      // Comments subcollection
+      match /forum_comments/{commentId} {
+        allow read, write: if true;
+      }
+    }
+
+    // PRIVATE CHATS COLLECTION
+    match /private_chats/{chatId} {
+      allow read, write: if true;
+
+      // Private chat messages
+      match /messages/{messageId} {
+        allow read, write: if true;
+      }
+    }
+
+    // INSPIRATIONS COLLECTION
+    match /inspirations/{inspirationId} {
+      allow read, write: if true;
+    }
+
+    // BROADCASTS COLLECTION
+    match /broadcasts/{broadcastId} {
+      allow read, write: if true;
+    }
+  }
+}

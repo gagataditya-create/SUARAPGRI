@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information with roles",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role"]
+    },
+    "ForumPost": {
+      "title": "Forum Post",
+      "description": "Post shared by user in the public school forum",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "mood": { "type": "string" },
+        "moodText": { "type": "string" },
+        "text": { "type": "string" },
+        "isAnonymous": { "type": "boolean" },
+        "imageUrl": { "type": "string" },
+        "voiceUrl": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "supportCount": { "type": "integer" },
+        "experienceCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "text", "mood"]
+    },
+    "ForumComment": {
+      "title": "Forum Comment",
+      "description": "Comment on a public forum post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "text": { "type": "string" },
+        "isAnonymous": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "postId", "authorId", "text"]
+    },
+    "PrivateChat": {
+      "title": "Private Chat Session",
+      "description": "A WhatsApp-like private curhat room between a User and Admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "lastMood": { "type": "string" },
+        "unreadByAdmin": { "type": "integer" },
+        "unreadByUser": { "type": "integer" }
+      },
+      "required": ["id", "userId", "userName"]
+    },
+    "PrivateMessage": {
+      "title": "Private Chat Message",
+      "description": "Individual message inside a private chat session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "voiceUrl": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "mood": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "chatId", "senderId"]
+    },
+    "Inspiration": {
+      "title": "Inspirational Content",
+      "description": "Daily motivation, reflection, wise words and scriptural verses",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "quote": { "type": "string" },
+        "author": { "type": "string" },
+        "type": { "type": "string", "enum": ["quote", "wisdom", "story", "verse"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "quote", "type"]
+    },
+    "Broadcast": {
+      "title": "Broadcast Notification",
+      "description": "School wide broadcast sent by admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["Pengumuman", "Ucapan", "Motivasi", "Informasi Sekolah"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "content", "type"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles with their administrative or general roles."
+    },
+    "/forum_posts/{postId}": {
+      "schema": "ForumPost",
+      "description": "Shared posts within the school forum."
+    },
+    "/forum_posts/{postId}/forum_comments/{commentId}": {
+      "schema": "ForumComment",
+      "description": "Replies to forum posts."
+    },
+    "/private_chats/{chatId}": {
+      "schema": "PrivateChat",
+      "description": "Meta information for private discussions."
+    },
+    "/private_chats/{chatId}/messages/{messageId}": {
+      "schema": "PrivateMessage",
+      "description": "Messages inside the private curhat session."
+    },
+    "/inspirations/{inspirationId}": {
+      "schema": "Inspiration",
+      "description": "Quotes, scriptures, or stories shown to users."
+    },
+    "/broadcasts/{broadcastId}": {
+      "schema": "Broadcast",
+      "description": "Broadcast notices sent by admin."
+    }
+  }
+}

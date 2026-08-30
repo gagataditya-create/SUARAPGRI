@@ -1,0 +1,6 @@
+{
+  "name": "SUARA PGRI AYAH",
+  "description": "Aplikasi Berbagi Cerita dan Aspirasi Guru & Tenaga Kependidikan PGRI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
